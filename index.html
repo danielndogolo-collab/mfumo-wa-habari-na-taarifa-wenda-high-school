@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISO Wenda Administration System</title>
+    <style>
+    
+    /* MODERN TABLE STYLES - HII NDIO UNAYOHITAJI */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: white;
+            font-size: 14px;
+        }
+
+        /* Table Header */
+        table thead tr {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        }
+
+        thead th {
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+            border-bottom: 3px solid #4caf50;
+        }
+
+        table th:first-child {
+            padding-left: 24px;
+        }
+
+
+        /* Table Body Rows */
+        table tbody tr {
+            transition: all 0.2s ease;
+            border-bottom: 1px solid #eef2f6;
+        }
+
+        table tbody tr:hover {
+            background: linear-gradient(90deg, #f8f9ff, #ffffff);
+            transform: scale(1.01);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Table Cells */
+        table td {
+            padding: 14px 20px;
+            color: #334155;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+
+        table td:first-child {
+            padding-left: 24px;
+            font-weight: 500;
+            color: #1e293b;
+        }
+
+        table td:last-child {
+            padding-right: 24px;
+        }
+
+        /* Status Badge - Active/Inactive */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-active::before {
+            content: "●";
+            font-size: 10px;
+            color: #22c55e;
+        }
+
+        .status-inactive {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .status-inactive::before {
+            content: "●";
+            font-size: 10px;
+            color: #ef4444;
+        }
+
+        /* Role Tags */
+        .role-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .role-admin {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
+
+        .role-teacher {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            color: #1e40af;
+            border: 1px solid #93c5fd;
+        }
+
+        .role-student {
+            background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+
+        /* Modern Buttons */
+        .btn-action {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-edit {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .btn-edit:hover {
+            background: #bae6fd;
+            transform: translateY(-2px);
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .btn-delete:hover {
+            background: #fecaca;
+            transform: translateY(-2px);
+        }
+
+        /* Avatar/Icon kwa jina */
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+
+        .user-name {
+            display: flex;
+            align-items: center;
+        }
+
+        /* Responsive - KWA SIMU */
+        @media (max-width: 768px) {
+            table td:nth-child(even){
+                background-color: #fafcff;
+            }
+            
+            table {
+                width:100%;
+                background:inherit;
+            }
+
+             table th,
+            table td {
+                padding: 12px 15px;
+                font-size: 0.8rem;
+            }
+
+            .role-tag, .status-badge {
+                padding: 3px 8px;
+                font-size: 0.7rem;
+            }
+
+            .btn-action {
+                padding: 4px 8px;
+                font-size: 0.7rem;
+            }
+
+            table thead {
+                display: none;
+            }
+
+            table tbody tr {
+                display: block;
+                margin-bottom: 16px;
+                border: 1px solid #e2e8f0;
+                background: white;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            }
+
+            table tbody td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 12px 16px;
+                border-bottom: 1px solid #ddd;
+                text-align: right;
+            }
+
+            table tbody td:last-child {
+                border-bottom: none;
+            }
+
+            table tbody td:before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: #475569;
+                text-align: left;
+                margin-right: 15px;
+                font-size: 0.8rem;
+            }
+
+            .user-name {
+                justify-content: flex-end;
+            }
+
+            .user-avatar {
+                order: 1;
+                margin-left: 10px;
+                margin-right: 0;
+            }
+        }
+
+        /* Striped rows effect */
+        table tbody tr:nth-child(even) {
+            background-color: #fafcff;
+        }
+
+        /* Selection style */
+        table ::selection {
+            background: #4caf50;
+            color: white;
+        }
+    
+    
+    
+    
+    
+       .main-content {
+         width:100%;
+         padding: 10px 10px 10px 10px;
+         overflow-y: auto;
+         overflow-x:hidden;
+         background:#f1f5f9;
+     }
+.top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .admin-badge {
+            background-color: #e2e8f0;
+            border: 1px solid #cbd5e1;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Kadi za Takwimu (Quick Stats Grid) */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 640px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .stat-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-info h3 {
+            font-size: 13px;
+            color: #64748b;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-info p {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        .icon-blue { background-color: #e0f2fe; color: #0369a1; }
+        .icon-green { background-color: #dcfce7; color: #15803d; }
+        .icon-purple { background-color: #f3e8ff; color: #7e22ce; }
+        .icon-orange { background-color: #ffedd5; color: #c2410c; }
+
+        /* Paneli za Kudhibiti (Admin Control Panels) */
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background-color: #ffffff;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .panel-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        p{
+             text-align:center;
+             margin:auto;
+        }
+        
+        /* Muundo wa Matukio ya Mfumo (Logs) */
+        .log-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .log-item {
+            display: flex;
+            gap: 12px;
+            font-size: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .log-item:last-child { border-bottom: none; }
+
+        .log-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #3b82f6;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+        .log-dot.success { background-color: #10b981; }
+        .log-dot.warning { background-color: #f59e0b; }
+
+        .log-text p { color: #334155; }
+        .log-text span { color: #94a3b8; font-size: 11px; }
+
+
+
+/* MODERN TABLE STYLES - HII NDIO UNAYOHITAJI */
+        
+        /* Status Badge - Active/Inactive */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-active::before {
+            content: "●";
+            font-size: 10px;
+            color: #22c55e;
+        }
+
+        .status-inactive {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .status-inactive::before {
+            content: "●";
+            font-size: 10px;
+            color: #ef4444;
+        }
+
+        /* Role Tags */
+        .role-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .role-admin {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
+
+        .role-teacher {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            color: #1e40af;
+            border: 1px solid #93c5fd;
+        }
+
+        .role-student {
+            background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+
+        /* Modern Buttons */
+        .btn-action {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-edit {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .btn-edit:hover {
+            background: #bae6fd;
+            transform: translateY(-2px);
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .btn-delete:hover {
+            background: #fecaca;
+            transform: translateY(-2px);
+        }
+
+        /* Avatar/Icon kwa jina */
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+
+        .user-name {
+            display: flex;
+            align-items: center;
+        }
+
+        /* Responsive - KWA SIMU */
+        @media (max-width: 768px) {
+            
+
+            .role-tag, .status-badge {
+                padding: 3px 8px;
+                font-size: 0.7rem;
+            }
+
+            .btn-action {
+                padding: 4px 8px;
+                font-size: 0.7rem;
+            }
+
+            .user-name {
+                justify-content: flex-end;
+            }
+
+            .user-avatar {
+                order: 1;
+                margin-left: 10px;
+                margin-right: 0;
+            }
+        }
+
+
+
+    /* ===== RESET & GLOBAL ===== */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        transition: all ease 1s;
+    }
+    
+    body, .container,.sidebar, .logincontainer, .small-info, .menulists,.menulists .nav-item {
+        display: flex;
+    }
+    
+    body {
+        flex-direction: column;
+        height: 100dvh;  /* Badala ya 100vh */
+        width: 100dvw;   /* Badala ya 100vw */
+        overflow: hidden;
+        position: fixed;  /* Ongeza hii */
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, #dff7ff, #f5fff1, #eef3ff);
+    }
+    
+    /* ===== IMAGES & ICONS ===== */
+    img {
+        padding: 5px;
+        border-radius: 50%;
+        text-align: center;
+        object-fit: cover;
+        width: 50px;
+        height: 50px;
+        background: white;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    
+    /* ===== TOPBAR ===== */
+    .topbar {
+        position: relative;
+        text-align: center;
+        font-weight: bold;
+        color: white;
+        background: linear-gradient(90deg, #1b5e20, #4caf50, #81c784);
+        padding: 15px;
+        font-size: 20px;
+        width: 100%;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    }
+    
+    /* ===== CONTAINERS ===== */
+    .container {
+        width: 100%;
+        flex: 1;
+        overflow:hidden;
+        flex-direction: row;
+    }
+    
+    .displaybar {
+        overflow-y: auto;
+        flex: 1;
+        min-height:0;
+        display:flex;
+        flex-direction:column;
+    }
+    
+    .sidebar {
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        flex-direction: column;
+        width: 260px;
+        transition: 0.5s ease all;
+    }
+    
+    .logincontainer {
+        width: 100%;
+        background: inherit;
+        flex: 1;
+        overflow: auto;
+        padding: 20px;
+    }
+    
+    /* ===== LOGIN CARD ===== */
+    #logindiv {
+        margin: auto;
+        background: #ffffff;
+        border-radius: 6px;
+        max-width: 480px;
+        width: 100%;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08), 0 4px 20px rgba(0,0,0,0.05);
+        padding: 20px 40px 36px 40px;
+    }
+    
+    .logicon {
+        justify-content: center;
+        display: flex;
+        align-items: center;
+    }
+    
+    .logicon img {
+        margin: auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    
+    /* ===== FORM FIELDS ===== */
+    .field {
+        position: relative;
+        margin-top: 20px;
+    }
+    
+    .field input {
+        width: 100%;
+        height: 43px;
+        padding: 16px 15px 8px 15px;
+        font-size: 16px;
+        border: 1px solid #dadce0;
+        border-radius: 4px;
+        background: #ffffff;
+        outline: none;
+        transition: all 0.15s ease;
+        color: #202124;
+    }
+    
+    .field input:focus {
+        border-color: #1a73e8;
+        border-width: 2px;
+        padding: 15px 14px 7px 14px;
+    }
+    
+    .field input:hover:not(:focus) {
+        border-color: #bdc1c6;
+    }
+    
+    .field label {
+        position: absolute;
+        left: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 16px;
+        color: #5f6368;
+        pointer-events: none;
+        transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        background-color: #ffffff;
+        padding: 0 4px;
+        background: white;
+        z-index: 1;
+    }
+    
+    .field input:focus ~ label,
+    .field input:not(:placeholder-shown) ~ label {
+        top: 0;
+        transform: translateY(-50%);
+        font-size: 12px;
+        color: #1a73e8;
+    }
+    
+    /* ===== TYPOGRAPHY ===== */
+    .title {
+        font-size: 24px;
+        font-weight: 400;
+        color: #202124;
+        text-shadow: 3px 4px 1px #ddd;
+        text-align: center;
+        margin-bottom: 8px;
+    }
+    
+    .subtitle {
+        font-size: 16px;
+        color: #202124;
+        text-align: center;
+        margin-bottom: 32px;
+    }
+    
+    /* ===== BUTTONS & LINKS ===== */
+    .next-btn {
+        background-color: #1a73e8;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        font-size: 14px;
+        font-weight: 500;
+        border-radius: 4px;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 8px;
+        transition: background-color 0.2s;
+    }
+    
+    .next-btn:hover {
+        background-color: #1765cc;
+    }
+    
+    .create-link {
+        background: none;
+        border: none;
+        color: #1a73e8;
+        font-weight: 500;
+        cursor: pointer;
+        padding: 10px 0;
+        width: 100%;
+        text-align: center;
+    }
+    
+    .create-link:hover, .footer-links a:hover, .forgotworda a:hover {
+        text-decoration: underline;
+    }
+    
+    .footer-links {
+        text-align: center;
+        margin-top: 32px;
+        font-size: 14px;
+    }
+    
+    .footer-links a, .forgotworda a {
+        color: #1a73e8;
+        text-decoration: none;
+        margin: 0 8px;
+    }
+    
+    .forgotworda {
+        margin-bottom: 28px;
+        margin-top:20px;
+    }
+    
+    .helper-text {
+        color: #5f6368;
+        margin-top: -16px;
+        line-height: 1.4;
+    }
+    
+    .helper-text a {
+        color: #1a73e8;
+        text-decoration: none;
+        font-size: 10px;
+    }
+    
+    .helper-text a:hover {
+        text-decoration: underline;
+    }
+    
+    /* ===== LOGO ===== */
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 22px;
+        font-weight: bold;
+        justify-content: flex-start;
+        width: 100%;
+    }
+    
+    /* ===== SCROLLBAR ===== */
+    .menulists::-webkit-scrollbar {
+        width: 10px;
+    }
+    
+    .menulists::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 20px;
+    }
+    
+    .menulists::-webkit-scrollbar-thumb {
+        background: #2BB400;
+        border-radius: 10px;
+    }
+    
+    .menulists::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(45deg, #0d47a1, #1565C0);
+        cursor: pointer;
+    }
+    
+    /* ===== SIDEBAR NAVIGATION ===== */
+    .menulists {
+        flex-direction: column;
+        overflow-y: auto;
+        min-height:0;
+        flex:1;
+    }
+    
+    .menulists .nav-item {
+        padding: 10px 5px;
+        width: 90%;
+        text-align:center;
+        margin: 7px auto;
+        color: white;
+        font-weight: bold;
+        font-size: 17px;
+        background: #064A3B;
+        cursor: pointer;
+    }
+    
+    .menulists .nav-item:hover, .active {
+        background: #10b981;
+        font-style: Monospace;
+    }
+    
+    /* ===== USER PROFILE ===== */
+    .user-profile {
+        background: #124114;
+        display: flex;
+        font-size: 9px;
+        padding:5px;
+        flex-direction: row;
+        justify-items: center;
+        text-align: center;
+        width: 260px;
+    }
+    
+    .user-info {
+        display: flex;
+        flex-direction: column;
+        background: #022200;
+        padding:3px;
+        width: 200px;
+        border-radius: 5px;
+    }
+    
+    .user-info h4 {
+        font-size: 0.9rem;
+        font-weight: bold;
+        color: white;
+        margin: 0;
+    }
+    
+    .user-info small, .user-info span {
+        font-size: 0.7rem;
+        color: #a7f3d0;
+    }
+    
+    .user-icon {
+        font-size: 2rem;
+        margin: auto;
+        color: #10b981;
+    }
+    
+    .logtime {
+        color: white;
+        font-size: 8px;
+    }
+    
+    /* ===== TOP SECTION ===== */
+    .top-section {
+        background: #0d3b0f;
+        position:relative;
+        top:0;
+        left:0;
+        border-bottom: 3px solid #81c784;
+    }
+    
+    .top-section .logo span {
+        font-weight: bold;
+        font-size: 1rem;
+        color: white;
+    }
+    
+    /* ===== SMALL INFO BAR ===== */
+    .small-info {
+        position: relative;
+        justify-content: space-between;
+        justify-items:center;
+        align-items:center;
+        align-items:center;
+        width: 100%;
+        padding-top:2px;
+        padding-bottom:2px;
+        background:linear-gradient(180deg,#ddd,white,#ddd);
+        flex-direction: row;
+    }
+    
+    .time {
+        font-size: 14px;
+        margin: auto;
+        font-weight:bold;
+        justify-content: center;
+    }
+    
+    /* ===== ERROR MESSAGES ===== */
+    .nenomes, .jinames {
+        background: #ddd;
+        color: red;
+        margin-bottom: 20px;
+        margin-top: -20px;
+        padding: 5px;
+        text-align: left;
+        display: none;
+    }
+    
+    /* ===== BUTTONS (Menu & Back) ===== */
+    #menuBtn, #backBtn {
+        width: 30px;
+        height: 30px;
+        font-size: 20px;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    
+    #menuBtn {
+        background-color: #1a73e8;
+        color: white;
+    }
+    
+    #backBtn {
+        background: green;
+    }
+    
+    /* ===== FALLBACK LETTER ICONS ===== */
+    .logicon .letter, .logo .letter {
+        font-weight: 500;
+        background: white;
+        color: #004FB3;
+        border-radius: 50%;
+        border: 1px solid #ddd;
+        text-align: center;
+        display: inline-block;
+    }
+    
+    .logicon .letter {
+        font-size: 50px;
+        padding: 10px 15px;
+    }
+    
+    .logo .letter {
+        font-size: 30px;
+        padding: 5px 8px;
+    }
+    .onlinemembers{
+        margin: auto;
+        font-size:12px;
+        font-weight: bold;
+        color:rgb(46,125,50);
+        background:rgb(232,245,233);
+        padding: 14px 5px;
+        border-radius:10px;
+    }
+    .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+    #headtitle {
+            font-size: 1.6rem;
+            color: #1b5e20;
+            border-left: 6px solid #4caf50;
+            padding-left: 16px;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card div i {
+            font-size: 2rem;
+            color: #2e7d32;
+        }
+
+        .card h1 {
+            font-size: 2.2rem;
+            color: #1b5e20;
+        }
+        button, .action-btn {
+            background: #4caf50;
+            border: none;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin: 4px;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #2e7d32;
+            transform: scale(1.02);
+        }
+
+        
+
+        button.warning {
+            background: #ff9800;
+        }
+
+        button.warning:hover {
+            background: #f57c00;
+        }
+
+        button.success {
+            background: #4caf50;
+        }
+        .message-area {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+        #video{
+            overflow-y: scroll;
+            width:100%;
+            height:100%;
+            background:white;
+            flex:1;
+            padding: 0 15px 20px  15px;
+        }
+        /* SULUHISHO LA FULLSCREEN - ONGEZA HII */
+html {
+    position: fixed;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+
+    /* ===== RESPONSIVE: MOBILE (max-width: 768px) ===== */
+    @media (max-width: 768px) {
+        #menuBtn {
+            padding: 3px;
+            flex-shrink: 0;
+        }
+        body {
+        height: -webkit-fill-available; /* Fallback kwa browser za zamani */
+    }
+    
+    /* Hakikisha menuBtn inaonekana vizuri */
+    #menuBtn, #backBtn {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+        border-radius: 50%;
+        background: #1a73e8;
+        color: white;
+        margin: 5px;
+        z-index: 1000;
+    }
+        .create-link {
+            font-size: 11px;
+            margin-top: 15px;
+        }
+        
+
+        .forgotworda a {
+            font-size: 12px;
+        }
+        
+        .helper-text {
+            font-size: 10px;
+            margin-bottom: 14px;
+        }
+        
+
+        .menulists .nav-item{}
+        .sidebar.hide .user-info,
+        .sidebar.hide .user-icon,
+        .sidebar.hide .user-profile .user-info,
+        .sidebar.hide .user-profile,
+        .sidebar.hide {
+            width: 0;
+            padding: 0;
+            margin: 0;
+        }
+        .sidebar.hide .user-info,.sidebar.hide .user-icon{
+            display:none;
+        }
+        .card-container {
+                grid-template-columns: 1fr;
+            }
+        
+
+        .top-header h1{
+            font-size:10px;
+        }
+        .top-header p{
+            font-size:8px;
+        }
+    }
+    
+    /* ===== RESPONSIVE: DESKTOP (min-width: 769px) ===== */
+    @media (min-width: 769px) {
+        .create-link {
+            font-size: 14px;
+            margin-top: 16px;
+        }.top-header h1{
+            font-size:14px;
+        }
+        
+        .sidebar.hide {
+            width: 70px;
+        }
+        
+        .sidebar.hide .user-info,
+        .sidebar.hide .menulists .nav-item span {
+            display: none;
+        }
+        
+        .sidebar.hide .user-profile {
+            width: inherit;
+        }
+        
+        .sidebar.hide .menulists .nav-item {
+            justify-content: center;
+            align-items: center;
+            display: flex;
+        }
+        
+        .sidebar.hide .menulists .nav-item i {
+            margin: auto;
+            font-size: 30px;
+        }
+        .forgotworda a {
+            font-size: 15px;
+        }
+        
+        .helper-text {
+            margin-bottom: 32px;
+        }
+        
+        .user-info span {
+            font-size: 10px;
+        }
+    }
+    .withlist{
+        margin-bottom:0;
+        width:200px;
+    }
+    .list {
+        display: inline-block;
+        position: relative;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        background: white;
+        font-family: Arial, sans-serif;
+        width:100%;
+    }
+    .list.zera{
+        width:200px;
+    }
+    .list span {
+        display: block;
+        padding: 8px 12px;
+        background: #f5f5f5;
+        border-bottom: 1px solid #ccc;
+        font-weight: bold;
+    }
+    .list label {
+        display: block;
+        padding: 8px 12px;
+        cursor: pointer;
+        margin: 0;
+    }
+    .list label:hover {
+        background: #e9e9e9;
+    }
+    .list input[type="radio"] {
+        margin-right: 8px;
+    }
+    /* Kufanya iwe kama select dropdown - chaguo la kwanja linaonekana kama selected value */
+    .list input[type="radio"]:checked + span {
+        background: #0078d7;
+        color: white;
+    }
+    /* Kujifanya kama select: onyesha chaguo lililochaguliwa kwenye header */
+    .list::before {
+        content: "Choose one ▼";
+        display: block;
+        padding: 8px 12px;
+        background: #f5f5f5;
+        border-bottom: 1px solid #ccc;
+        font-weight: bold;
+    }
+    /* Ficha span ya awali ikiwa unatumia pseudo-element */
+    .list span:first-of-type {
+        display: none;
+    }
+    
+</style>
+</head>
+
+<body>
+    <div class="topbar"><marquee behavior="scroll" direction="left">WIS - Wenda Information System | Academic informations | Administration informations | Social informations: graduations, disciplines | developed</marquee></div>
+    
+    <div class="logincontainer">
+        <div id="logindiv">
+            <div class="logicon">
+            <img id="iconlog" alt="Wenda image"></img>
+            </div>
+            <div class="title">Sign in</div>
+            <div class="subtitle" style="font-size: 14px; margin-bottom: 28px;">Use your Wenda Account</div>
+            <div class="field">
+                <input type="text" id="username" value="a" placeholder=" ">
+                <label>Username</label>
+            </div>
+            <div class="jinames">Please write your username</div>
+        
+        <div class="field passwordcontainer">
+            <input type="password" id="password" value="a" placeholder=" ">
+            <label>password</label>
+            <span id="eyeicon"></span>
+        </div>
+        <div class="nenomes">Please write your password</div>
+        <div class="forgotworda">
+            <a href="#">Forgot password?</a>
+        </div>
+        <div class="helper-text">
+            <a href="#">Learn more about using your account</a>
+        </div>
+
+        <button class="next-btn" onclick="login()">Next</button>
+
+        <button class="create-link">Create account</button>
+        <div class="footer-links">
+            <a href="#">Help</a>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+        </div>
+         
+        </div>
+    </div>
+    
+    <div class="container" style="display:none;">
+        <div class="sidebar">
+            <div class="top-section">
+					<div class="logo">
+					    <img class="iconimage" alt="wenda icon">
+				    	<span id="department"></span>
+			    	</div>
+			</div>
+            <div class="menulists" id="menuList">
+                <div class="nav-item" data-page="dashboard" onclick="loadPage(this.getAttribute('data-page'))"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></div>
+                <div class="nav-item" data-page="teachers" id="teachersNav" onclick="loadPage(this.getAttribute('data-page'))"><i class="fas fa-chalkboard-user"></i> <span>Teachers</span></div>
+                <div class="nav-item" data-page="subjects" id="subjectsNav" onclick="loadPage(this.getAttribute('data-page'))"><i class="fas fa-book"></i> <span>Subjects</span></div>
+                <div class="nav-item" data-page="students" id="studentsNav" onclick="loadPage(this.getAttribute('data-page'))"><i class="fas fa-user-graduate"></i> <span>Students</span></div>
+                <div class="nav-item" data-page="testmarks" id="testmarksNav" onclick="loadPage(this.getAttribute('data-page'))"><i class="fas fa-pen-alt"></i> <span>Test Marks</span></div>
+                <div class="nav-item" data-page="exammarks" id="exammarksNav" onclick="loadPage(this.getAttribute('data-page'))"><i class="fas fa-chart-line"></i> <span>Exam Marks</span></div>
+                <div class="nav-item" data-page="results" onclick="loadPage(this.getAttribute('data-page'))"><i class="fas fa-poll" onclick="loadPage(this.getAttribute('data-page'))"></i> <span>Results</span></div>
+                <div class="nav-item" data-page="messages" onclick="loadPage(this.getAttribute('data-page'))"><i class="fas fa-comment-dots" onclick="loadPage(this.getAttribute('data-page'))"></i> <span>Messages</span></div>
+                <div class="nav-item" data-page="settings" onclick="loadPage(this.getAttribute('data-page'))"><i class="fas fa-cog"></i> <span>Settings</span></div>
+            </div>
+            <div class="user-profile">
+                
+                <div class="user-icon">
+                	<i class="fa-solid fa-user"></i>
+                </div>
+                
+                <div class="user-info">
+                	<h4 id="nameuser"></h4>
+                	<small id="positionuser"></small>
+                	<span class="logtime"></span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="displaybar">
+            <div class="small-info">
+                <button id="menuBtn" onclick="toggleMenu()">
+            		<i class="fa-solid fa-bars"></i>
+            	</button>
+            	<button id="backBtn"  onclick="goBack()">
+                    <i class="fa-solid fa-arrow-left"></i>
+            	</button>
+                <span class="time"></span>
+                <button onclick="logout()" style="background:#dc2626; color:white; border:none; padding:5px 10px; border-radius:5px; cursor:pointer;padding:5px;font-weight:bold;">Logout</button>
+            </div>
+            <h3 id="headtitle"></h3>
+            <div id="video">
+              <div class="masomo" style="display:none;"></div>
+              <div class="wanafunzi" style="display:none;">
+                  <div class="field withlist">
+                      <input type="number" id="mwaka" placeholder=" ">
+                      <label>Year</label>
+                  </div>
+                  <div class="list mwaka zera" style="display:none;"></div>
+                  <div class="field withlist">
+                      <input type="text" id="darasa" placeholder=" ">
+                      <label>Class</label>
+                  </div>
+                  <div class="list darasa zera" style="display:none;"></div>
+              </div>
+              <div class="walimu" style="display:none"></div>
+              <div class="matokeo" style="display:none;">
+                  <div id="papermatokeo">
+                      <div id="resultsinformations">
+                           
+                      </div>
+                      <table id="tableyamatokeo"></table>
+                  </div>
+              </div>
+              <div class="setting" style="display:none"></div>
+              <div class="ujumbe" style="display:none;"></div>
+              <div id="dashboardview" style="display:none;" class="active-box">
+                <div class="main-content">
+                        
+                        <div class="top-header">
+                            <div>
+                                <h1 style=" color: #0f172a;">Mfumo wa Utawala (Admin Panel)</h1>
+                                <p style="color: #64748b; margin-top: 2px;">Karibu, Mkuu wa Mfumo</p>
+                            </div>
+                            <div class="admin-badge">
+                                <span>🔑 Admin: System_Root</span>
+                                <span style="color: #cbd5e1;">|</span>
+                                <span style="color: #ef4444; cursor: pointer; font-weight: bold;">Log out</span>
+                            </div>
+                        </div>
+                
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-info">
+                                    <h3>Jumla ya Wanafunzi</h3>
+                                    <p id="studentslength">0</p>
+                                </div>
+                                <div class="stat-icon icon-blue">👥</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-info">
+                                    <h3>Walimu Waliosajiliwa</h3>
+                                    <p id="teacherslength">0</p>
+                                </div>
+                                <div class="stat-icon icon-green">👨‍🏫</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-info">
+                                    <h3>Wapo Online Sasa</h3>
+                                    <p class="onlinemembers">0</p>
+                                </div>
+                                <div class="stat-icon icon-purple">⚡</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-info">
+                                    <h3>Masomo yanayofundishwa</h3>
+                                    <p id="subjectslength"></p>
+                                </div>
+                                <div class="stat-icon icon-orange">🔄</div>
+                            </div>
+                        </div>
+                
+                        <div class="admin-grid">
+                            
+                            <div class="usermanagement"></div>
+
+                
+                            <div class="panel">
+                                <div class="panel-header">
+                                    <span class="panel-title">Ujumbe kutoka kwa database</span>
+                                </div>
+                                <div class="log-list">
+                                    <div class="log-item">
+                                        <div class="log-dot success"></div>
+                                        <div class="log-text">
+                                            <p>Mwalimu Anna ameingiza alama za Form 3A</p>
+                                            <span>Muda: Dakika 5 zilizopita</span>
+                                        </div>
+                                    </div>
+                                    <div class="log-item">
+                                        <div class="log-dot"></div>
+                                        <div class="log-text">
+                                            <p>Backup ya database imekamilika kikamilifu</p>
+                                            <span>Muda: Saa 1 lililopita</span>
+                                        </div>
+                                    </div>
+                                    <div class="log-item">
+                                        <div class="log-dot warning"></div>
+                                        <div class="log-text">
+                                            <p>Jaribio la kuingia lililofeli kutoka IP 192.168.1.50</p>
+                                            <span>Muda: Masaa 3 yaliyopita</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                
+                        </div>
+                    </div>
+             </div>
+            </div>
+        </div>
+    </div>
+    
+    
+    
+    
+    <script>
+        //vifupi vya functions
+        function $(id,a){if(a){return Array.from(document.querySelectorAll(id));}else{return document.querySelector(id);}}
+        function u(a,b){if(a){a.appendChild(b)}else{console.log(a.tagName+" has failed to show "+b.tagName)}}
+        function c(a){return document.createElement(a)}
+        function real(a,b){if(a){if(b){a.style.display=b;}else{a.style.display="block";}}else{console.log(a.tagName+" is not found");}}
+        function virtual(a){a.style.display="none"}
+        const pagehistory=[];
+        function savestate(){
+            let newdiv = $(".container",false).cloneNode(true);
+            if(pagehistory.length===0){
+                pagehistory.push(newdiv)
+            }
+            if(pagehistory.length>0){
+                let outerhistory = pagehistory.map(once=>{return once.outerHTML});
+                if(!outerhistory.includes(newdiv.outerHTML)){
+                    pagehistory.push(newdiv)
+                }
+            }
+        }
+        function balanceonline(){
+            try{
+        let wote = JSON.parse(localStorage.getItem("ontheline") || "[]");
+            let mtu=JSON.parse(sessionStorage.getItem("userlogedin")) || {}
+            let wanaobaki=[];
+                wote.forEach(user=>{
+                    if(user["Name"]!==mtu["Name"])
+                   wanaobaki.push(user)
+                })
+            localStorage.setItem("ontheline",JSON.stringify(wanaobaki));
+            let clicker = $(".onlinemembers",false);
+            let newone = clicker.cloneNode(true);
+            clicker.parentNode.replaceChild(newone,clicker);
+            sessionStorage.removeItem("userlogedin")
+    }catch(error){
+        console.log(error)
+    }
+        }
+        for(let tukio of ["onblur","beforeunload","visibilitychange",]){window.addEventListener(tukio,function(){balanceonline()})}
+        setInterval(function(){if(document.hidden){balanceonline() ; console.log("has hidden")}},1000)
+        console.log(document.hidden)
+        function logout(){
+            virtual($(".container",false));
+            real($(".logincontainer",false),"flex");
+            balanceonline();
+        }
+        
+        //function kwaajili ya background colour ya sidebar
+         function sidebarbgcolor() {
+            const hue = (Date.now() / 40000) % 360;
+            $(".sidebar", false).style.background = `hsl(${hue}, 15%, 18%)`; // Saturated kidogo
+        }
+         setInterval(sidebarbgcolor,20000);
+        function downloadtawilindi(){
+            let link = c("link");
+            link.rel="stylesheet";
+            link.href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css";
+            u(document.head,link)
+        }
+         function loadImage(imageName, imgElement) {
+           if(!imgElement){
+               console.log("WELCOME AGAIN, IT IS LIKE YOU HAD LOGGED IN THIS DAY FOR THE LAST TIME")
+               return;
+           }
+            const extensions = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg'];
+            let currentIndex = 0;
+            
+            function tryExtension() {
+                if (currentIndex >= extensions.length) {
+                    let mkundu = c("div");  // ✅ Badala ya c("div")
+                    mkundu.classList.add("letter");
+                    mkundu.textContent = imageName.slice(0,1).toUpperCase();
+                    imgElement.parentNode.replaceChild(mkundu, imgElement);
+                    return;  // ✅ Ongeza return ili kuacha kazi
+                }
+                
+                const fullPath = `${imageName}.${extensions[currentIndex]}`;
+                const testImg = new Image();
+                
+                testImg.onload = function() {
+                    imgElement.src = fullPath;
+                };
+                
+                testImg.onerror = function() {
+                    currentIndex++;
+                    tryExtension();
+                };
+                
+                testImg.src = fullPath;
+            }
+            tryExtension();
+        }
+    function uploadtaarifa(){
+        let users = JSON.parse(localStorage.getItem("wendamembers"));
+        let wanafunzi = JSON.parse(localStorage.getItem("wanafunziwawenda"));
+        let subjects=JSON.parse(localStorage.getItem("wendasubjects"));
+        let masomo=[
+        {
+            "Subject's name":"Basic mathematics",
+            "Subject's code":"041",
+            "level":"ordinary",
+            "Registeration date":"2000"
+        },
+        {
+            "Subject's name":"Literature in English",
+            "Subject's code":"021",
+            "level":"ordinary",
+            "Registeration date":"2010"
+        }
+    ]
+    if(!subjects){
+        localStorage.setItem("wendasubjects",JSON.stringify(masomo))
+    }
+                  if(!users){
+                          let models =[
+                                {
+                                    "Username":"a",
+                                    "Password":"a",
+                                    "Name":"Simon Chebwa",
+                                    "Department":"Academic Department",
+                                    "Position":"Academic master",
+                                    "Subject's name":"Taaluma bora",
+                                    "Subject's code":null
+                                },
+                                {
+                                    "Username":"jonijo",
+                                    "Password":"dilema",
+                                    "Name":"John Amos",
+                                    "Department":"Literature Department",
+                                    "Position":"Head of Literature Department",
+                                    "Subject's name":"Literature in English",
+                                    "Subject's code":"021",
+                                    "messages":[
+                                        {
+                                            "writer":"John Amos",
+                                            "receiver":"Simon Chebwa",
+                                            "maudhui":"Habari yako",
+                                            "time":"2025"
+                                        }
+                                   ]
+                                }
+                            ];
+                            localStorage.setItem("wendamembers",JSON.stringify(models));
+                  }
+                if(!wanafunzi){
+                         let jenzii=[
+                        {
+                            "Student's name":"Daniel R Ndogolo",
+                            "Gender":"M",
+                            "Password":"x",
+                            "Username":"y",
+                            "Registeration class":"Form one",
+                            "Registeration year":"2023",
+                            "Personal details":{
+                                "Parents phone numbers":[],
+                                "Nick name":null,
+                                "Birth date":null,
+                                "Religion":null
+                            },
+                            "Actions":[
+                                    {
+                                        "Year":"2025",
+                                        "Subject taken":["Basic mathematics","Kiswahili","English","Literature in English"],
+                                        "Class":"form three",
+                                        "Stream":"A",
+                                        "matendo":[
+                                           {
+                                               "Term type":"First term",
+                                               "Examinations":[
+                                                   {
+                                                       "Examination name":"Monthly test",
+                                                       "Examination place":"Wenda high school",
+                                                       "Motto":"Our outmost for the highest",
+                                                       "Academicreport":null,
+                                                       "samari": {
+                                                           "Basic mathematics":"89",
+                                                           "Kiswahili":"79",
+                                                           "English":"87",
+                                                           "Literature in English":"71"
+                                                       }
+                                                   }
+                                                ]
+                                           } 
+                                        ]
+                                    }
+                            ]
+                        }
+                    ];
+                    localStorage.setItem("wanafunziwawenda",JSON.stringify(jenzii));
+                }
+}
+function getClass(mwaka,darasa){
+    const classes =["form one","form two","form three","form four","form five","form six"];
+       let index=classes.indexOf(darasa.toLowerCase());
+       if(index!==-1){
+       let x= ((new Date()).getFullYear())-(Number(mwaka));
+       if(!classes[x+index]){return "form six"};
+       return classes[x+index]
+       }
+}
+     async function login(){
+             try{
+              let jina = $("#username",false);
+              let nenosiri = $("#password",false);
+              let jinames =$(".jinames",false);
+              let nenomes =$(".nenomes",false)
+              // VALIDATION - NYONGEZA HII
+                if(!jina.value.trim()){
+                    real(jinames);
+                    jina.addEventListener("input",function(){
+                        if(jina.value.trim()){
+                             virtual(jinames)
+                        }
+                    }
+                        )
+                    jina.focus();
+                    return;
+                }
+                
+                if(!nenosiri.value.trim()){
+                    real(nenomes)
+                    nenosiri.addEventListener("input",function(){
+                        
+                        if(nenosiri.value.trim()){
+                             virtual(nenomes);
+                        }
+                        
+                    })
+                    nenosiri.focus();
+                    return;
+                }
+              uploadtaarifa();
+        let users = JSON.parse(localStorage.getItem("wendamembers"));
+        let wanafunzi = JSON.parse(localStorage.getItem("wanafunziwawenda"))
+        let onlines= JSON.parse(localStorage.getItem("ontheline")) || [];
+        let found=false
+        for(let user of users){
+            if(user["Username"].trim().toLowerCase()===jina.value.toLowerCase().trim() && user["Password"]===nenosiri.value){
+                virtual($(".logincontainer",false),"none")
+                found=true;
+                downloadtawilindi();
+                let taarifa={
+                    "Name":user["Name"],
+                    "Position":user["Position"]
+                }
+                    onlines.push(taarifa);
+                    localStorage.setItem("ontheline",JSON.stringify(onlines));
+                    sessionStorage.setItem("userlogedin",JSON.stringify(taarifa));
+                ingiandani(user,onlines);
+                jina.value="";
+                nenosiri.value="";
+                break;
+            }
+        }
+        if(!found){
+            for(let user of wanafunzi){
+                if(user["Username"].trim().toLowerCase()===jina.value.toLowerCase().trim() && user["Password"]===nenosiri.value){
+                    virtual($(".logincontainer",false),"none")
+                    let taarifa={
+                    "Name":user["Student's name"],
+                    "Position":"Student"
+                }
+
+                    onlines.push(taarifa);
+                    localStorage.setItem("ontheline",JSON.stringify(onlines));
+                    sessionStorage.setItem("userlogedin",JSON.stringify(taarifa))
+                    ingiandani(user,onlines);
+                    found=true;
+                    jina.value="";
+                    nenosiri.value="";
+                    break;
+                }
+            }
+        }
+             }catch(e){
+                 console.log(e)
+                 alert("Hitilafu imetokea tafadhali tafuta msaada wa kiufundi")
+             }
+    }
+    function showLoginTime(){
+        let saa =$(".logtime",false);
+        const muda = new Date().toLocaleTimeString();
+        saa.textContent="Loged in "+muda;
+    }
+    function updatesystemwatch(){
+        const muda = new Date().toLocaleTimeString();
+        $(".time",false).textContent=(muda || "00:00:00 AM");
+    }
+    function toggleMenu(){
+    $(".sidebar", false).classList.toggle("hide");
+}
+
+        function managesidebar(){
+            if(window.innerWidth<=768){
+                // Ongeza condition ya kuzuia kubonyeza kwenye sidebar yenyewe
+                document.onclick=function(e){
+                    let sidebar = $(".sidebar", false);
+                    let isSidebar = sidebar.contains(e.target);
+                    let isMenuBtn = e.target.closest('#menuBtn');
+                    
+                    // Kama kubonyeza ni nje ya sidebar na sidebar iko wazi, funga
+                    if(!isSidebar && !isMenuBtn && !sidebar.classList.contains('hide')){
+                        toggleMenu();
+                    }
+                }
+                $(".sidebar", false).classList.add("hide");
+            }
+        }
+        function ingiandani(user,waliopo){
+            real($(".container",false),"flex");
+            sidebarbgcolor();
+            managesidebar();
+            loadImage('Wenda',$(".iconimage",false));
+            showLoginTime();
+            setInterval(updatesystemwatch,1000);
+            waonesheulionao(waliopo);
+            $("#nameuser",false).textContent=user["Name"] || user["Student's name"];
+            $("#positionuser",false).textContent=user["Position"] || "Student";
+            $("#department",false).textContent=user["Department"] || "Wenda high school";
+            loadPage('dashboard')
+            forceFullscreenMode();
+        }
+        function waonesheulionao(watu){
+            let x = watu ? watu.length: 0;
+            $(".onlinemembers",false).textContent=x+" online now";
+            $(".onlinemembers",false).addEventListener("click",function(){
+                let sentensi ="";
+                watu.forEach((mtu,namba)=>{
+                    let littre = (namba+1)+". Name: "+mtu["Name"]+" - "+mtu["Position"]+"\n";
+                    sentensi+=littre;            
+                })
+                alert(sentensi);
+            })
+        }
+        
+function goBack() {
+    let backBtn = $("#backBtn", false);
+    let show = $(".container",false).parentNode
+    if(pagehistory.length==1){
+        show.replaceChild(pagehistory[pagehistory.length-1],$(".container",false));
+        virtual(backBtn);
+    }
+    if(pagehistory.length>1){
+        show.replaceChild(pagehistory[pagehistory.length-1],$(".container",false));
+        pagehistory.pop();
+    }
+}
+document.addEventListener("DOMContentLoaded",loadImage('Wenda',$("#iconlog",false)));
+
+function loadPage(page) {
+        let contentDiv = $("#video",false);
+        
+        let titles = {
+            dashboard: '📊 Dashboard Overview',
+            teachers: '👨‍🏫 Teacher Management',
+            subjects: '📚 Subject Management',
+            students: '🎓 Student Management',
+            testmarks: '📝 Test Marks Entry',
+            exammarks: '📈 Exam Marks Entry',
+            results: '📋 Student Results',
+            messages: '💬 Messaging System',
+            settings: '⚙️ System Settings'
+        };
+        document.getElementById('headtitle').innerHTML = titles[page] || 'Management Panel';
+        
+        if(page === 'dashboard') renderDashboard(contentDiv);
+        else if(page === 'teachers') renderTeachers(contentDiv);
+        else if(page === 'subjects') renderSubjects(contentDiv);
+        else if(page === 'students') renderStudents(contentDiv);
+        else if(page === 'testmarks') renderMarksEntry(contentDiv, 'test');
+        else if(page === 'exammarks') renderMarksEntry(contentDiv, 'exam');
+        else if(page === 'results') renderResults(contentDiv);
+        else if(page === 'messages') renderMessages(contentDiv);
+        else if(page === 'settings') renderSettings(contentDiv);
+        
+        
+        if(window.innerWidth <= 768) toggleMenu();
+        document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+        let activeNav = Array.from(document.querySelectorAll('.nav-item')).find(n => n.dataset.page === page);
+        if(activeNav) activeNav.classList.add('active');
+        forceFullscreenMode()
+    }
+   
+    function renderDashboard(){
+        let wanafunzi = JSON.parse(localStorage.getItem("wanafunziwawenda"));
+        let staff=JSON.parse(localStorage.getItem("wendamembers"));
+        let masomo =JSON.parse(localStorage.getItem("wendasubjects"));
+        const subjcts =[];
+        const walimu =[];
+        masomo.forEach(somo=>{
+            if(!subjcts.includes(somo["Subject's name"])){subjcts.push(somo["Subject's name"])};
+        })
+        staff.forEach(mtu=>{
+            if(subjcts.includes(mtu["Subject's name"])){
+                walimu.push(mtu);
+            }
+        })
+        activatepage($("#dashboardview",false))
+        $("#studentslength",false).textContent=(wanafunzi.length || 0) ;
+        $("#subjectslength",false).textContent=(masomo.length || 0);
+        $("#teacherslength",false).textContent=(walimu.length || 0);
+                    savestate();
+    }
+    function renderStudents(){
+        activatepage($(".wanafunzi",false));
+        $("#mwaka",false).value= (new Date()).getFullYear();
+        let wanafunzi = JSON.parse(localStorage.getItem("wanafunziwawenda"));
+        let madarasa=[];
+        let miaka =[];
+        wanafunzi.forEach(function(mwanafunzi){
+            
+            mwanafunzi["Actions"].forEach(function(act){
+                let darasa=act["Class"];
+                let endyear = Number(act["Year"]);
+                if(!miaka.includes(endyear) && !madarasa.includes(darasa)){miaka.push(endyear);
+                madarasa.push(darasa);
+                }
+            })
+        });
+        $("#mwaka",false).onclick=function(){
+           for(let mwaka of miaka){
+               let label=c("label");
+               label.classList.add("mwk")
+                   let input = c("input");
+                   input.name="mwaka";
+                   input.type="radio";
+                   input.value=mwaka;
+                   u(label,input);
+                   let jina =document.createTextNode(mwaka);
+                   u(label,jina)
+                   if(ispresent($(".list.mwaka",false),label)){
+                       return;
+                   }
+               label.addEventListener("click",function(){
+                       $("#mwaka",false).value=$(".mwk input",false).value;
+                       virtual(label.parentNode)
+                       label.parentNode.removeChild(label);
+                   })
+               u($(".list.mwaka",false),label);
+           }
+           real($(".list.mwaka",false)," inline-block")
+        }
+        $("#darasa",false).onclick=function(){
+           for(let daras of madarasa){
+               let label=c("label");
+                   label.classList.add("drs")
+                   let input = c("input");
+                   input.name="darasa";
+                   input.type="radio";
+                   input.value=daras;
+                   u(label,input);
+                   let jina =document.createTextNode(daras);
+                   u(label,jina)
+                   if(ispresent($(".list.darasa",false),label)){
+                       return;
+                   }
+                   label.addEventListener("click",function(){
+                       $("#darasa",false).value=$(".drs input",false).value;
+                       virtual(label.parentNode)
+                       label.parentNode.removeChild(label);
+                   })
+               u($(".list.darasa",false),label);
+           }
+           real($(".list.darasa",false), "inline-block")
+        }
+        
+    }
+    function clearvideo(page){
+        let maytake = Array.from(($("#video",false)).querySelectorAll(".active-box")).forEach(tag=>{
+            if(Array.from(tag.classList).includes("active-box")){ tag.classList.remove("active-box"); tag.style.display="none"};
+        });
+        page.classList.add("active-box");
+    }
+    function activatepage(page,cond){
+        clearvideo(page);
+        real($(".active-box",false),cond)
+    }
+
+    function renderSubjects(){
+        activatepage($(".masomo",false))
+        const salevel=[];
+        const solevel=[];
+        let masomo =JSON.parse(localStorage.getItem("wendasubjects"));
+               masomo.map(somo=>{
+                   let som ={
+                               "Subject's name":somo["Subject's name"],
+                               "Subject's code":somo["Subject's code"],
+                                "Registeration date":somo["Registeration date"]
+                           }
+                   if(somo["level"]==="ordinary"){
+                       solevel.push(som);
+                       return;
+                   }
+                       salevel.push(som);
+               });
+               tabulate(masomo,$(".masomo",false))
+                           savestate();
+    }
+function preparedataForTabulation(list){
+    const taarifa =[];
+    let headers = findkeys(list);
+    let body = findValues(list,headers);
+    taarifa.push(headers);
+    for(let item of body){if(item.length>0){taarifa.push(item)}}
+    return taarifa;
+}
+    // FUNCTION YA KUTAMBUA AINA KWA URAHISI
+function ainaya(value){
+    if(value === null) return "null";
+    if(value === undefined) return "null";
+    if(Array.isArray(value)) return "array";
+    if(typeof value === "object") return "object";
+    return typeof value;
+}
+// Force fullscreen mode - Hii inaficha address bar ya browser
+function forceFullscreenMode() {
+    // Scroll kidogo ili browser address bar ijifiche
+    setTimeout(() => {
+        window.scrollTo(0, 1);
+        setTimeout(() => window.scrollTo(0, 0), 50);
+    }, 100);
+    
+    // Kwa simu za Android - inasaidia zaidi
+    if(window.innerWidth <= 768) {
+        document.body.style.height = window.innerHeight + "px";
+    }
+}
+
+function findValues(list,keys){
+    const data=[];
+    for(let ol of list){
+        let rowdata=[];
+        for(let key of keys){rowdata.push((ol[key] || " "))}
+        data.push(rowdata)
+    }
+    return data;
+}
+
+    function tabulate(list, parent){
+    let data = preparedataForTabulation(list)
+    let newTable = c("table");
+    console.log(data)
+    let thead =c("thead");
+    let tbody=c("tbody")
+    for(let i=0;i<data.length;i++){
+        if(i===0){
+                let hdrow = c("tr");
+                for(let da of data[i]){
+                    let th = c("th");
+                    th.textContent=da;
+                    u(hdrow,th);
+                }
+                u(thead,hdrow)
+            u(newTable,thead);
+            continue;
+        }
+        let row = c("tr");
+        for(let x=0;x<data[i].length;x++){
+            let cell = c("td");
+            cell.setAttribute("data-label",data[0][x]);
+            cell.textContent=data[i][x]
+            u(row,cell);
+        }
+
+        u(tbody,row);
+    }
+    u(newTable,tbody)
+    if(ispresent(parent,newTable)){
+        return;
+    }
+    u(parent, newTable);
+}
+    function ispresent(parent,newtag){
+        // ANGALIA KAMA TABLE HII TAYARI IPO (kwa kulinganisha HTML)
+        let existingTags = parent.querySelectorAll(newtag.tagName);
+        let existance = false;
+        let newTagHTML = newtag.outerHTML;
+        for(let existing of existingTags){
+            if(existing.outerHTML === newTagHTML){
+                existance = true;
+                break;
+            }
+        }
+        return existance;
+    }
+    function inahitajika(item){
+        return ["string","number","null","boolean"].includes(ainaya(item));
+    }
+    function repeatagain(item,data){
+        if(!inahitajika(item)){findkeys(item,data)}
+    }
+    function ingiza(a,b){
+        if(!a.includes(b)){a.push(b)}
+    }
+    function findkeys(list,data=[]){
+        if(inahitajika(list)){
+                    ingiza(data,list)
+        }
+        if(ainaya(list)==="array"){
+            list.forEach(keyobject=>{
+                if(inahitajika(keyobject)){
+                    ingiza(data,keyobject)
+                }
+                else{
+                    repeatagain(keyobject,data)
+                }
+            })
+        }
+        if(ainaya(list)==="object"){
+            Object.keys(list).forEach(key=>{
+                if(inahitajika(list[key])){
+                    ingiza(data,key)
+                }
+                else{
+                    repeatagain(list[key],data)
+                }
+            })
+        }
+        return data;
+    }
+  function renderMessages() {
+    
+    alert("nakupenda")
+}
+function getmasomo(){
+    let masomo=JSON.parse(localStorage.getItem("wendasubjects"));
+    const subjects=[];
+    masomo.forEach((somo)=>{
+        let som={
+            "Subject's name":somo["Subject's name"],
+            "Subject's code":somo["Subject's code"]
+        }
+        subjects.push(som)
+    })
+    return subjects;
+}
+</script>
+</body>
+</html>
